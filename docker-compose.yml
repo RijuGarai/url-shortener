@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # 1. URL Shortener Server
+  backend:
+    build: 
+      context: ./backend/server/url-shortener.server
+    image: url-shortener.server:latest
+    container_name: url-shortener.server
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__mongoDb=mongodb://mongodb:27017
+    depends_on:
+      - mongodb
+    restart: always
+
+  # 2. MongoDB
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: always
+
+  # 3. URL Shortener Client
+  frontend:
+    build: 
+      context: ./frontend/url-shortener.client
+    image: url-shortener.client:latest
+    container_name: url-shortener.client
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_BACKEND_URL=http://localhost:5000
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  mongodb_data:
