@@ -1,0 +1,44 @@
+/* src/components/DbStatus.css */
+
+.db-status-container {
+    margin-bottom: 2rem;
+}
+
+.db-status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 1px solid #444;
+    padding-bottom: 1rem;
+}
+
+.db-status-title {
+    margin: 0;
+}
+
+.db-status-badge {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+}
+
+/* Conditional colors for the connection text */
+.status-text.connected {
+    color: #4ade80; /* Green */
+}
+
+.status-text.offline {
+    color: #f87171; /* Red */
+}
+
+.db-error-banner {
+    background-color: #7f1d1d; /* Dark Red */
+    color: white;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
