@@ -5,14 +5,9 @@ namespace url_shortener.server.Controllers;
 
 [ApiController]
 [Route("")] // Empty route so it catches the root domain (e.g., localhost:5000/xyz123)
-public class RedirectController : ControllerBase
+public class RedirectController(IUrlRepository repository) : ControllerBase
 {
-    private readonly IUrlRepository _repository;
-
-    public RedirectController(IUrlRepository repository)
-    {
-        _repository = repository;
-    }
+    private readonly IUrlRepository _repository = repository;
 
     [HttpGet("{shortCode}")]
     public async Task<IActionResult> RedirectToOriginal(string shortCode)

@@ -5,14 +5,9 @@ namespace url_shortener.server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DiagnosticsController : ControllerBase
+    public class DiagnosticsController(IDiagnosticsRepository diagnosticsRepository) : ControllerBase
     {
-        private readonly IDiagnosticsRepository _diagnosticsRepository;
-
-        public DiagnosticsController(IDiagnosticsRepository diagnosticsRepository)
-        {
-            _diagnosticsRepository = diagnosticsRepository;
-        }
+        private readonly IDiagnosticsRepository _diagnosticsRepository = diagnosticsRepository;
 
         [HttpGet("db-check")]
         public async Task<IActionResult> GetDatabaseCheck()

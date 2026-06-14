@@ -7,14 +7,9 @@ namespace url_shortener.server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UrlsController : ControllerBase
+    public class UrlsController(IUrlRepository repository) : ControllerBase
     {
-        private readonly IUrlRepository _repository;
-
-        public UrlsController(IUrlRepository repository)
-        {
-            _repository = repository;
-        }
+        private readonly IUrlRepository _repository = repository;
 
         [HttpGet]
         public async Task<IActionResult> Get() => Ok(await _repository.GetAllAsync());
@@ -23,7 +18,7 @@ namespace url_shortener.server.Controllers
         public async Task<IActionResult> Post([FromBody] CreateUrlRequest request)
         {
             // Generate a random 6-character short code
-            var shortCode = Guid.NewGuid().ToString().Substring(0, 6);
+            var shortCode = Guid.NewGuid().ToString()[..6];
 
             var newUrl = new UrlItem
             {

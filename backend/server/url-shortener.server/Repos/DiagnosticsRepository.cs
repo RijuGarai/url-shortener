@@ -5,15 +5,9 @@ using url_shortener.server.Models;
 
 namespace url_shortener.server.Repos
 {
-    public class DiagnosticsRepository : IDiagnosticsRepository
+    public class DiagnosticsRepository(IMongoClient mongoClient) : IDiagnosticsRepository
     {
-        private readonly IMongoDatabase _database;
-
-        public DiagnosticsRepository(IMongoClient mongoClient)
-        {
-            // Replace with your actual database name from configuration
-            _database = mongoClient.GetDatabase("UrlShortenerDb");
-        }
+        private readonly IMongoDatabase _database = mongoClient.GetDatabase("UrlShortenerDb");
 
         public async Task<DatabaseStatus> CheckConnectionAsync()
         {
